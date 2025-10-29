@@ -15,5 +15,5 @@ app_name = "movies"
 
 urlpatterns = [
     path('api/movies/', MovieAPIView.as_view(), name='movie-api'),
-    path('api/movies/<int:pk>/', MovieAPIView.as_view(), name='movie-delete')
+    path('api/movies/<int:pk>/', MovieAPIView.as_view(), name='movie-details')
 ]

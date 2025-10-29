@@ -1,3 +1,5 @@
+from urllib import response
+
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -26,7 +28,7 @@ class MovieAPIView(APIView):
             movie.delete()
             return Response({"message:",f'Movie with ID {pk} deleted successfully.'},status=status.HTTP_204_NO_CONTENT)
         except Movie.DoesNotExist:
-            return  Response("message:",f'Movie with ID {pk} not found')
+            return  Response("message:"f'Movie with ID {pk} not found')
     def get(self, request, pk=None):
         try:
             movie = Movie.objects.get(pk=pk)
@@ -38,3 +40,13 @@ class MovieAPIView(APIView):
                 status=status.HTTP_404_NOT_FOUND
             )
 
+    def put(self, request, pk=None):
+        try:
+            movie = Movie.objects.get(pk=pk)
+        except Movie.DoesNotExist:
+            return Response({"error": "Movie not found"}, status=status.HTTP_404_NOT_FOUND)
+        serializer = MovieSerializer(movie, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
